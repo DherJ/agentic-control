@@ -57,7 +57,7 @@ public class WorkflowEngine {
  if(w.getStatus()!=WorkflowStatus.COMPLETED && w.getStatus()!=WorkflowStatus.CANCELLED){boolean waiting=steps.stream().anyMatch(x->x.getStatus()==StepStatus.WAITING_APPROVAL);w.transitionTo(waiting?WorkflowStatus.WAITING_APPROVAL:WorkflowStatus.RUNNING);}
  }
  @Transactional public Workflow cancel(UUID id,String username){Workflow w=authorizedWorkflow(id,username);if(w.getStatus()==WorkflowStatus.COMPLETED||w.getStatus()==WorkflowStatus.CANCELLED)throw new ResponseStatusException(HttpStatus.CONFLICT,"Workflow is terminal");w.transitionTo(WorkflowStatus.CANCELLED);for(StepExecution s:executions.findByWorkflowId(id))if(s.getStatus()!=StepStatus.COMPLETED)s.cancel();events.save(new WorkflowEvent(id,"WORKFLOW_CANCELLED",current(username).getId(),"{}"));return w;}
- @Transactional(readOnly=true) public List<StepExecution> steps(UUID id,String username){authorizedWorkflow(id,username);return executions.findByWorkflowId(id);}
+ @Transactional(readOnly=true) public List<StepExecution> steps(UUID id,String username){authorizedWorkflow(id,username);return executions.findWithDefinitionByWorkflowId(id);}
  @Transactional(readOnly=true) public List<WorkflowEvent> events(UUID id,String username){authorizedWorkflow(id,username);return events.findByWorkflowIdOrderByCreatedAtAsc(id);}
  @Transactional(readOnly=true) public List<Workflow> list(String username){AppUser user=current(username);return workflows.findAll().stream().filter(w->admin(user)||user.getRole()==Role.INVITE||projects.findById(w.getProjectId()).map(p->p.getOwnerId().equals(user.getId())).orElse(false)).toList();}
 }

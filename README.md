@@ -112,3 +112,17 @@ Migration `008-global-monthly-finops.sql` : singleton `ai_billing_settings`, pla
 - Les réservations sont comptées dans la période de leur création. Les appels qui traversent minuit à la fin du mois nécessiteront une stratégie de rattachement comptable plus sophistiquée si ce cas devient fréquent.
 - Les budgets sont des garde-fous estimatifs, pas une limite contractuelle du fournisseur. Le mode `enforceLimit=false` est réservé à l'administration et autorise explicitement les dépassements.
 - Tarifs du modèle et frais d'outils restent configurés séparément.
+
+## Aperçu du cockpit
+
+### Paramètres FinOps
+
+![Paramètres FinOps](docs/screenshots/agentic-parameters.png)
+
+### Projets
+
+![Liste des projets](docs/screenshots/agentic-projects.png)
+
+### Workflows
+
+![Écran de workflow](docs/screenshots/agentic-workflows.png)

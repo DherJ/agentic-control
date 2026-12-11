@@ -25,8 +25,9 @@ async function request<T>(path:string,options:RequestInit={}):Promise<T>{
 }
 export const api={
  login:async (username:string,password:string):Promise<void>=>{
-   if(!csrf)csrf=await request('/auth/csrf');
-   const response=await fetch(BASE+'/auth/login',{method:'POST',credentials:'include',headers:{'Content-Type':'application/x-www-form-urlencoded',[csrf.headerName]:csrf.token},body:new URLSearchParams({username,password})});
+   const csrfToken=csrf??await request<{token:string;headerName:string}>('/auth/csrf');
+   csrf=csrfToken;
+   const response=await fetch(BASE+'/auth/login',{method:'POST',credentials:'include',headers:{'Content-Type':'application/x-www-form-urlencoded',[csrfToken.headerName]:csrfToken.token},body:new URLSearchParams({username,password})});
    if(!response.ok)throw new ApiError(response.status,'Identifiants invalides ou connexion impossible');
    csrf=null;
  },

@@ -65,7 +65,10 @@ class StepExecutionRepositoryTest {
         });
 
         StepExecution step = executions.findWithDefinitionByWorkflowId(workflowId).getFirst();
+        StepExecution individualStep = executions.findWithDefinitionById(stepExecutionId).orElseThrow();
 
         assertEquals("analysis", step.getDefinition().getStepKey());
+        assertEquals("AGENT", individualStep.getDefinition().getKind());
+        assertEquals("analysis", individualStep.getDefinition().getStepKey());
     }
 }

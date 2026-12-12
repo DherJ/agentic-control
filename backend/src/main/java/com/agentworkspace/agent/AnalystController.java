@@ -25,7 +25,7 @@ public class AnalystController {
  public RunResult run(@PathVariable UUID workflowId,@PathVariable UUID stepId,Principal principal){
   // Preflight: no long DB transaction held during external API call.
   var workflow=engine.authorizedWorkflow(workflowId,principal.getName());
-  var step=steps.findById(stepId).orElseThrow(()->new ResponseStatusException(HttpStatus.NOT_FOUND));
+  var step=steps.findWithDefinitionById(stepId).orElseThrow(()->new ResponseStatusException(HttpStatus.NOT_FOUND));
   validate(workflowId,workflow.getStatus(),step);
   UUID usageId=finops.reserve(workflow.getProjectId(),workflowId,stepId,workflow.getRawRequest());
   AgentExecutionResult output;
